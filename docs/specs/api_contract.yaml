@@ -1,0 +1,53 @@
+# API_CONTRACT.md
+
+## Endpoints
+
+---
+
+### 1. Calculate
+
+| Method | Path             | Auth Required | Request Body Schema                                                                                                   | Response Schema                                                                 | Status Codes                      |
+|--------|------------------|--------------|----------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|-----------------------------------|
+| POST   | /api/calculate   | No           | `operand1` (number, required)<br>`operand2` (number, required)<br>`operation` ("add" \| "subtract", required)        | `result` (number)<br>`cached` (boolean)                                         | 200: Success<br>400: Validation error<br>500: Internal server error |
+
+#### Request Body Example
+
+```json
+{
+  "operand1": 5,
+  "operand2": 3,
+  "operation": "add"
+}
+```
+
+#### Response Example
+
+```json
+{
+  "result": 8,
+  "cached": false
+}
+```
+
+---
+
+### 2. Get Calculation History
+
+| Method | Path           | Auth Required | Query Parameters                                                                 | Response Schema                                                                                                    | Status Codes                      |
+|--------|----------------|--------------|----------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|-----------------------------------|
+| GET    | /api/history   | No           | `limit` (integer, optional, default: 10)<br>`offset` (integer, optional, default: 0) | Array of:<br>`id` (number)<br>`operand1` (number)<br>`operand2` (number)<br>`operation` ("add" \| "subtract")<br>`result` (number)<br>`created_at` (string, ISO 8601) | 200: Success<br>500: Internal server error |
+
+#### Response Example
+
+```json
+[
+  {
+    "id": 1,
+    "operand1": 5,
+    "operand2": 3,
+    "operation": "add",
+    "result": 8,
+    "created_at": "2024-06-10T12:34:56.789Z"
+  }
+]
+```
